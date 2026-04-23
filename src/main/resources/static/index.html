@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Monitor - OpsBoard</title>
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="status-dot healthy"></span>
+    OpsBoard
+  </div>
+  <div class="topbar-right">
+    <span id="last-updated" class="muted">Connecting...</span>
+    <button class="btn btn-outline" onclick="triggerCheck()">Check Now</button>
+    <button class="btn btn-primary" onclick="showAddService()">+ Add Service</button>
+  </div>
+</header>
+
+<div class="summary-bar">
+  <div class="summary-item">
+    <div id="total-count" class="summary-value">0</div>
+    <div class="summary-label">Total Services</div>
+  </div>
+  <div class="summary-item healthy-bg">
+    <div id="healthy-count" class="summary-value">0</div>
+    <div class="summary-label">Healthy</div>
+  </div>
+  <div class="summary-item degraded-bg">
+    <div id="degraded-count" class="summary-value">0</div>
+    <div class="summary-label">Degraded</div>
+  </div>
+  <div class="summary-item down-bg">
+    <div id="down-count" class="summary-value">0</div>
+    <div class="summary-label">Down</div>
+  </div>
+</div>
+
+<div class="main-layout">
+  <section class="services-section">
+    <h2 class="section-title">Services</h2>
+    <div id="services-grid" class="services-grid"></div>
+  </section>
+
+  <aside class="sidebar">
+    <section>
+      <h3 class="section-title">Response Times (ms)</h3>
+      <div class="chart-container">
+        <canvas id="response-chart"></canvas>
+      </div>
+    </section>
+    <section style="margin-top:2rem">
+      <h3 class="section-title">Recent Incidents</h3>
+      <div id="incidents-list"></div>
+    </section>
+  </aside>
+</div>
+
+<!-- Add Service Modal -->
+<div id="add-modal" class="modal" style="display:none">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeAddModal()">&#xD7;</button>
+    <h3>Add Service</h3>
+    <form onsubmit="addService(event)">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="svc-name" placeholder="My API" required>
+      </div>
+      <div class="form-group">
+        <label>URL</label>
+        <input type="url" id="svc-url" placeholder="https://api.example.com/health" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" id="svc-desc" placeholder="Optional description">
+      </div>
+      <button type="submit" class="btn btn-primary full-width">Add Service</button>
+    </form>
+    <div id="add-error" class="error-msg"></div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
